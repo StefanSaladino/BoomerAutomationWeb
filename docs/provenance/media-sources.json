@@ -5,13 +5,15 @@
       "file": "brand-mark.png",
       "url": "https://boomerautomation.com/assets/images/brand/boomer-automation-mark.png",
       "sha256": "daa390f7a26d7896efc44cd28e8b07d7ca324d15343ca9f711ee8915ff9b4135",
-      "kind": "Exact Boomer brand asset"
+      "kind": "Exact Boomer brand asset",
+      "repositoryPath": "assets/images/brand/boomer-automation-mark.png"
     },
     {
       "file": "favicon.ico",
       "url": "https://boomerautomation.com/assets/icons/favicon.ico",
       "sha256": "3a47de55d267c87a5521a067204c28d9d20297132bd8350ef0328ec82ccd9d4f",
-      "kind": "Exact Boomer brand asset"
+      "kind": "Exact Boomer brand asset",
+      "repositoryPath": "assets/icons/favicon.ico"
     },
     {
       "file": "david.png",
@@ -59,19 +61,22 @@
       "file": "sticazzi.webp",
       "derivedFrom": "sticazzi.png",
       "sha256": "6ea7d5f333d729991536fb51e86222c54eb857314169f371f2090fac51931eed",
-      "kind": "WebP encoding of actual desktop screenshot"
+      "kind": "WebP encoding of actual desktop screenshot",
+      "repositoryPath": "assets/images/projects/sticazzi.webp"
     },
     {
       "file": "calibre.webp",
       "derivedFrom": "calibre.png",
       "sha256": "6569a5c44ca0648152afe7558fe0e5ba7e04e9a6f8f553885405aa74a81bf961",
-      "kind": "WebP encoding of actual desktop screenshot"
+      "kind": "WebP encoding of actual desktop screenshot",
+      "repositoryPath": "assets/images/projects/calibre.webp"
     },
     {
       "file": "oltre.webp",
       "derivedFrom": "oltre.png",
       "sha256": "f956495bc6b3e6d22a037005760c3f9b68958bb9e33212614bda4d8a99ef8381",
-      "kind": "WebP encoding of actual desktop screenshot"
+      "kind": "WebP encoding of actual desktop screenshot",
+      "repositoryPath": "assets/images/projects/oltre.webp"
     },
     {
       "file": "longonot-clean.png",
@@ -92,7 +97,8 @@
       "derivedFrom": "longonot-clean.png",
       "sha256": "78a2a8bdeab0866c5f59d00de6ec1ab2148b0bffcb29ff38fd47163c39ba766b",
       "kind": "WebP encoding of verified actual desktop screenshot",
-      "quality": 92
+      "quality": 92,
+      "repositoryPath": "assets/images/projects/longonot-clean.webp"
     },
     {
       "file": "david-clean.png",
@@ -113,27 +119,31 @@
       "derivedFrom": "david-clean.png",
       "sha256": "fb1e5e87ed45e87ed0e9d7d0040276ad40d4e101f5109af6837804910d767d8b",
       "kind": "WebP encoding of verified actual desktop screenshot",
-      "quality": 92
+      "quality": 92,
+      "repositoryPath": "assets/images/projects/david-clean.webp"
     },
     {
       "file": "opening-lion.svg",
       "derivedFrom": "editorial.html at b9b6903943e10267903042b079248dff0197728f",
       "kind": "Direct extraction of the existing approved procedural intro SVG; no generated artwork",
-      "note": "SVG rendered as a self-contained image in B12r.4"
+      "note": "SVG rendered as a self-contained image in B12r.4",
+      "repositoryPath": "assets/images/brand/opening-lion.svg"
     },
     {
       "file": "curbside-boyz-og.v1.jpg",
       "kind": "Existing authentic client project Open Graph artwork, byte-identical Git blob copied into preview",
       "repository": "StefanSaladino/BoomerAutomationWeb",
       "sourcePath": "assets/images/projects/curbside-boyz-og.v1.jpg",
-      "gitBlob": "cdcd3bf3cf42234612aaf1242a31ec76e2f93bcc"
+      "gitBlob": "cdcd3bf3cf42234612aaf1242a31ec76e2f93bcc",
+      "repositoryPath": "assets/images/projects/curbside-boyz-og.v1.jpg"
     },
     {
       "file": "feds-n-shences-og.v1.jpg",
       "kind": "Existing authentic client project Open Graph artwork, byte-identical Git blob copied into preview",
       "repository": "StefanSaladino/BoomerAutomationWeb",
       "sourcePath": "assets/images/projects/feds-n-shences-og.v1.jpg",
-      "gitBlob": "0920e7854b5e81bd1da7c6fb0c59cbb1a35abb23"
+      "gitBlob": "0920e7854b5e81bd1da7c6fb0c59cbb1a35abb23",
+      "repositoryPath": "assets/images/projects/feds-n-shences-og.v1.jpg"
     }
   ]
 }

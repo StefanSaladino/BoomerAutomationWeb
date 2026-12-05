@@ -20,3 +20,21 @@
 /assets/docs/boomer-automation-website-strategy-pricing-guide-accessible.txt /guides/website-strategy-pricing.txt 301!
 /assets/docs/boomer-automation-paid-ads-strategy-comparison-guide.pdf /guides/social-media-advertising-pricing.pdf 301!
 /assets/docs/boomer-automation-paid-ads-strategy-comparison-guide-accessible.txt /guides/social-media-advertising-pricing.txt 301!
+
+# Preserve previously published preview downloads and media paths.
+/resources-benchmarks.csv /assets/data/resources-benchmarks.csv 301!
+/resources-benchmarks.json /assets/data/resources-benchmarks.json 301!
+/media/brand-mark.png /assets/images/brand/boomer-automation-mark.png 301!
+/media/favicon.ico /assets/icons/favicon.ico 301!
+/media/opening-lion.svg /assets/images/brand/opening-lion.svg 301!
+/media/about-circuit.webp /assets/images/editorial/about-circuit.webp 301!
+/media/about-craft.webp /assets/images/editorial/about-craft.webp 301!
+/media/about-oltre-opening-b20r2.webp /assets/images/editorial/about-oltre-opening-b20r2.webp 301!
+/media/about-workbench.webp /assets/images/editorial/about-workbench.webp 301!
+/media/calibre.webp /assets/images/projects/calibre.webp 301!
+/media/curbside-boyz-og.v1.jpg /assets/images/projects/curbside-boyz-og.v1.jpg 301!
+/media/david-clean.webp /assets/images/projects/david-clean.webp 301!
+/media/feds-n-shences-og.v1.jpg /assets/images/projects/feds-n-shences-og.v1.jpg 301!
+/media/longonot-clean.webp /assets/images/projects/longonot-clean.webp 301!
+/media/oltre.webp /assets/images/projects/oltre.webp 301!
+/media/sticazzi.webp /assets/images/projects/sticazzi.webp 301!
