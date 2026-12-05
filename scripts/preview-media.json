@@ -1,0 +1,120 @@
+{
+  "sourceRepository": "StefanSaladino/website-templates",
+  "sourceCommit": "094f2149410ea2b7f339d1e3a8d19ecb371653ee",
+  "files": [
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/apertura-1080.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/apertura-1080.mp4",
+      "sha": "6ac7472297fbc65b741e3c6e37b97c5315023090",
+      "bytes": 5497665
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/apertura-720.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/apertura-720.mp4",
+      "sha": "516831733ebf9d21e639e3c6810963e6cfbcee4a",
+      "bytes": 2166399
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/apertura-720.webm",
+      "destination": "concepts/oltre-dolomiti/assets/edit/apertura-720.webm",
+      "sha": "fef08686b416276d1c86632ec8adec835a6ea73e",
+      "bytes": 1269134
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/ascesa-1080.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/ascesa-1080.mp4",
+      "sha": "23296c46353037b9a290dd3869e1cf0b72f4bfaa",
+      "bytes": 5178637
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/ascesa-720.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/ascesa-720.mp4",
+      "sha": "05c602bcf80c2444e753a3046802d35e93bdf432",
+      "bytes": 1583876
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/ascesa-720.webm",
+      "destination": "concepts/oltre-dolomiti/assets/edit/ascesa-720.webm",
+      "sha": "51747cff575f47e9c3e2dd8139cd13cfca7adcef",
+      "bytes": 772304
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/continuity-provenance.json",
+      "destination": "concepts/oltre-dolomiti/assets/edit/continuity-provenance.json",
+      "sha": "d1ddd143ffe45f321f0af60150c9ffd2a9d81922",
+      "bytes": 9898
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/oltre-1080.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/oltre-1080.mp4",
+      "sha": "f0e3f90c0d5d01eaf566a23b3f09a6db8684c699",
+      "bytes": 5637354
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/oltre-720.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/oltre-720.mp4",
+      "sha": "9f9004811571390c8ec054656888b3f42568c8ae",
+      "bytes": 2193139
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/oltre-720.webm",
+      "destination": "concepts/oltre-dolomiti/assets/edit/oltre-720.webm",
+      "sha": "2cebcdd4aadbb51ff33a7d74476a4f243f54f4d8",
+      "bytes": 1048955
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/silenzio-1080.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/silenzio-1080.mp4",
+      "sha": "c8d9ed9ebca62acc28df93d06b287088aed4645d",
+      "bytes": 6486518
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/silenzio-720.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/silenzio-720.mp4",
+      "sha": "0d1e62e28d52be60bc7ea2d579ab363e401ffa2d",
+      "bytes": 3212420
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/silenzio-720.webm",
+      "destination": "concepts/oltre-dolomiti/assets/edit/silenzio-720.webm",
+      "sha": "02fc52d8bc162e991865b9d558534dd514f70c17",
+      "bytes": 3530745
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/vetta-1080.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/vetta-1080.mp4",
+      "sha": "cb8e9b5531c9ae0d4fb7171b555e4c53c4b48841",
+      "bytes": 4661717
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/vetta-720.mp4",
+      "destination": "concepts/oltre-dolomiti/assets/edit/vetta-720.mp4",
+      "sha": "0b61dec3a6c58cdc94e334244fceb6bf905592ea",
+      "bytes": 2333780
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/edit/vetta-720.webm",
+      "destination": "concepts/oltre-dolomiti/assets/edit/vetta-720.webm",
+      "sha": "7b4ec4e623f9666457b8f5cddc5ecc7782d12f03",
+      "bytes": 3033321
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/provenance.json",
+      "destination": "concepts/oltre-dolomiti/assets/provenance.json",
+      "sha": "66962e37028095342a1c1a271fb609f1fd4d9897",
+      "bytes": 5356
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/score-provenance.json",
+      "destination": "concepts/oltre-dolomiti/assets/score-provenance.json",
+      "sha": "f20ca10c7ef3d6e4dc245d12f56ec5d52104baf8",
+      "bytes": 654
+    },
+    {
+      "source": "templates/oltre-dolomiti/assets/skyward.mp3",
+      "destination": "concepts/oltre-dolomiti/assets/skyward.mp3",
+      "sha": "c717f01d87621d6e656e9af869ae4e2338c72d6c",
+      "bytes": 4157611
+    }
+  ]
+}
