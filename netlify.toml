@@ -1,0 +1,10 @@
+# Staging branch only. Remove production guard after explicit launch approval.
+[build]
+  command = "node scripts/prepare-redesign-preview.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[context.production]
+  command = "node -e \"throw new Error('Redesign preview is not approved for production; deploy from redesign-preview as a branch deploy.')\""

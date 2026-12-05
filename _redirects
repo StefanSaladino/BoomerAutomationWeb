@@ -1,4 +1,4 @@
-# Boomer Automation — production canonical redirects
+# Boomer Automation — staging canonical redirects
 # Netlify automatically serves flat HTML files at clean URLs:
 # /services -> /services.html, /about -> /about.html, and so on.
 # Only redirect explicit legacy .html URLs to their canonical clean URLs.
@@ -13,3 +13,10 @@
 /about.html /about 301!
 /contact.html /contact 301!
 /privacy.html /privacy 301!
+
+# Preserve legacy resource routes; current guides replace the older versions.
+/editorial.html / 301!
+/assets/docs/boomer-automation-website-strategy-pricing-guide.pdf /guides/website-strategy-pricing.pdf 301!
+/assets/docs/boomer-automation-website-strategy-pricing-guide-accessible.txt /guides/website-strategy-pricing.txt 301!
+/assets/docs/boomer-automation-paid-ads-strategy-comparison-guide.pdf /guides/social-media-advertising-pricing.pdf 301!
+/assets/docs/boomer-automation-paid-ads-strategy-comparison-guide-accessible.txt /guides/social-media-advertising-pricing.txt 301!
