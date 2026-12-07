@@ -8,6 +8,10 @@ const motionReduced=()=>reduced.matches||manualReduction;
 const enabled=()=>!motionReduced()&&sufficient.matches;
 root.classList.toggle('motion-reduced',motionReduced());
 const bridge=document.querySelector('.build-bridge'),bridgeGuide=bridge.querySelector('.bridge-rail-guide');
+// B26.1/2: One reversible timing score shared by the emblem, fragments and artwork.
+// Hold the actual cut silhouette before separation; land the frame before revealing the work.
+const score=Object.freeze({handoffStart:.15,handoffEnd:.23,splitStart:.24,splitEnd:.43,travelStart:.43,travelEnd:.84,morphStart:.56,morphEnd:.88,artStart:.88,artEnd:1});
+const cue=(p,a,b)=>smooth((p-a)/(b-a));
 function svgElement(tag,attrs,parent){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.append(e);return e}
 /* Twelve cut areas of the approved lion, each with a continuous destination on the frame.
    The silhouette hands off to an elongated metal strip inside the same moving group.
@@ -49,7 +53,7 @@ function measure(){
 }
 function select(n){if(n===active)return;active=n;arts.forEach((a,i)=>{const on=i===n;a.dataset.active=String(on);a.inert=enabled()&&!on;if(enabled()&&!on)a.setAttribute('aria-hidden','true');else a.removeAttribute('aria-hidden')});buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
 function pieces(p){
- if(p<=.15){if(framePieces.length)clearPieces();fragmentSvg.dataset.assembled='false';return;}
+ if(p<=score.handoffStart){if(framePieces.length)clearPieces();fragmentSvg.dataset.assembled='false';return;}
  if(!heroRect||!artRect)return;
  if(!framePieces.length)makePieces();
  const baseScale=heroRect.w/890;
@@ -58,24 +62,25 @@ function pieces(p){
  const width=right-left,height=bottom-top;
  const edges=[{x:left,y:top,dx:width,dy:0,angle:0},{x:right,y:top,dx:0,dy:height,angle:90},{x:right,y:bottom,dx:-width,dy:0,angle:180},{x:left,y:bottom,dx:0,dy:-height,angle:270}];
  // Frame stays mounted once formed; reversing the scroll reverses precisely the same construction.
- fragmentSvg.style.opacity=String(smooth((p-.15)/.07));
- fragmentSvg.dataset.assembled=String(p>=.81);
+ fragmentSvg.style.opacity=String(cue(p,score.handoffStart,score.handoffEnd));
+ fragmentSvg.dataset.assembled=String(p>=score.morphEnd);
  fragmentSvg.dataset.thickness=String(border);
  framePieces.forEach(({group,slice,strip,cx,cy,row,col},i)=>{
   const edge=edges[Math.floor(i/3)],j=i%3,along=(j+.5)/3;
   const ex=edge.x+edge.dx*along,ey=edge.y+edge.dy*along;
   const length=Math.hypot(edge.dx,edge.dy)/3+border+.25;
   const sx=heroRect.x+(cx-180)*baseScale,sy=heroRect.y+(cy-100)*baseScale;
-  const delay=(i%3)*.025;
-  // First visibly cut and separate the lion. Only then travel to the four edges.
-  const split=smooth((p-.22-delay)/.20),q=smooth((p-.39-delay)/(.40-delay));
-  const separation=split*(1-q),offsetX=(col-1)*Math.min(25,heroRect.w*.055),offsetY=(row-1.5)*Math.min(17,heroRect.h*.029);
-  const px=mix(sx,ex,q)+offsetX*separation,py=mix(sy,ey,q)+offsetY*separation;
+  const delay=(i%3)*.018;
+  // Separation, then a shallow curved travel path, then metal compression.
+  const split=cue(p,score.splitStart+delay,score.splitEnd),q=cue(p,score.travelStart+delay,score.travelEnd);
+  const separation=split*(1-q),offsetX=(col-1)*Math.min(32,heroRect.w*.07),offsetY=(row-1.5)*Math.min(24,heroRect.h*.038);
+  const arc=Math.sin(q*Math.PI),bendX=(i%2?1:-1)*Math.min(18,heroRect.w*.045),bendY=(i%3-1)*Math.min(22,heroRect.h*.038);
+  const px=mix(sx,ex,q)+offsetX*separation+bendX*arc,py=mix(sy,ey,q)+offsetY*separation+bendY*arc;
   // Stretch and flatten each piece along its future rail. The strip grows in the same local group.
-  const morph=smooth((p-.47-delay)/(.32-delay));
+  const morph=cue(p,score.morphStart+delay,score.morphEnd);
   // Rotate only toward the nearer horizontal/vertical rail orientation.
   const targetAngle=edge.angle===270?-90:edge.angle===180?0:edge.angle;
-  const angle=mix((i%2?1:-1)*separation*7,targetAngle,q);
+  const angle=mix((i%2?1:-1)*separation*9,targetAngle,q);
   const sxScale=mix(baseScale,length/(890/3),morph);
   const syScale=mix(baseScale,border/250,morph);
   group.setAttribute('transform','translate('+px.toFixed(3)+' '+py.toFixed(3)+') rotate('+angle.toFixed(3)+')');
@@ -106,7 +111,7 @@ function easedPhase(target,dt){
  // More deliberate motion across the first phase, including fast/reverse swipes.
  // Project browsing catches up quickly; do not slow normal page scrolling.
  const crossing=phase<1&&target>phase||phase>0&&target<1||phase>=5&&target>phase||phase>5&&target<phase;
- const tau=crossing?105:65,rate=crossing?1.65:12;
+ const tau=crossing?125:65,rate=crossing?1.4:12;
  return phase+Math.sign(delta)*Math.min(Math.abs(delta),Math.abs(delta)*(1-Math.exp(-dt/tau)),rate*dt/1000);
 }
 /* B10f — light reflected from the actual artwork, not another image or scene.
@@ -188,12 +193,12 @@ function draw(now){raf=0;if(document.hidden||!visible||playing)return;const dt=l
  // At the actual end of the pinned stage, finish rather than leave stale animation behind.
  const exiting=targetPhase>=5.999&&stage.getBoundingClientRect().top< -2;
  const q=exiting?6:easedPhase(targetPhase,dt);phase=q;cinema.dataset.targetPhase=targetPhase.toFixed(4);
- const intro=clamp(q),gallery=smooth((intro-.32)/.47),artReveal=smooth((intro-.81)/.18),heroCopy=1-smooth((intro-.17)/.23),labels=smooth((intro-.47)/.24);if(enabled()&&(dirty||q!==lastRenderedPhase||paletteDirty)){lastRenderedPhase=q;paletteDirty=false;
-if(dirty)measure();prop(stage,'--stage-light',gallery);prop(stage,'--hero-copy-opacity',heroCopy);prop(stage,'--hero-copy-y',(-18*(1-heroCopy))+'px');prop(stage,'--hero-copy-visible',intro<.40?'visible':'hidden');prop(stage,'--hero-visible',q<.98?'visible':'hidden');prop(stage,'--hero-events',q<.36?'auto':'none');prop(stage,'--lion-opacity',1-smooth((intro-.15)/.07));prop(stage,'--gallery-label-opacity',labels);prop(stage,'--gallery-label-y',(14*(1-labels))+'px');prop(stage,'--gallery-visible',q>.28?'visible':'hidden');prop(stage,'--gallery-events',q>.97?'auto':'none');hero.inert=q>=.36;work.inert=q<=.97;
+ const intro=clamp(q),gallery=cue(intro,.33,.83),artReveal=cue(intro,score.artStart,score.artEnd),heroCopy=1-cue(intro,.13,.36),labels=cue(intro,.72,.95);if(enabled()&&(dirty||q!==lastRenderedPhase||paletteDirty)){lastRenderedPhase=q;paletteDirty=false;
+if(dirty)measure();prop(stage,'--stage-light',gallery);prop(stage,'--hero-copy-opacity',heroCopy);prop(stage,'--hero-copy-y',(-18*(1-heroCopy))+'px');prop(stage,'--hero-copy-visible',intro<.40?'visible':'hidden');prop(stage,'--hero-visible',q<.98?'visible':'hidden');prop(stage,'--hero-events',q<.36?'auto':'none');prop(stage,'--lion-opacity',1-cue(intro,score.handoffStart,score.handoffEnd));prop(stage,'--gallery-label-opacity',labels);prop(stage,'--gallery-label-y',(14*(1-labels))+'px');prop(stage,'--gallery-visible',q>.28?'visible':'hidden');prop(stage,'--gallery-events',q>.97?'auto':'none');hero.inert=q>=.36;work.inert=q<=.97;
 pieces(intro);buildHandoff(clamp(q-5));if(q>5.18){work.inert=true;prop(stage,'--gallery-events','none')}
 const t=clamp(q-1,0,4),lo=Math.floor(t),blend=smooth((t-lo-.52)/.48),chosen=blend<.60?lo:Math.min(4,lo+1);select(chosen);ambient(lo,Math.min(4,lo+1),blend);prop(stage,'--project-progress',((t+1)*20).toFixed(2)+'%');arts.forEach((a,i)=>{const first=i===lo,next=i===lo+1&&lo<4&&blend>0;a.dataset.visible=String(first||next);a.style.zIndex=next?'2':'1';prop(a,'--image-clip',(q<1?(1-artReveal)*100:next?(1-blend)*100:0).toFixed(2)+'%');prop(a,'--image-scale',1);prop(a,'--image-y','0px');if(first||next||i===lo+1)a.querySelector('img').loading='eager'})
 }
-const ease=1-Math.exp(-dt/110);x+=(tx-x)*ease;y+=(ty-y)*ease;const glint=Math.sin(now/1700)*.12;const strength=enabled()?1-smooth((q-.02)/.12):1;prop(emblem,'--lion-x',(x*18*strength).toFixed(2)+'px');prop(emblem,'--lion-y',(y*11*strength).toFixed(2)+'px');prop(emblem,'--lion-rx',(-y*6*strength).toFixed(2)+'deg');prop(emblem,'--lion-ry',(x*8*strength).toFixed(2)+'deg');light.setAttribute('cx',(.46+x*.29+glint).toFixed(4));light.setAttribute('cy',(.34+y*.29+Math.cos(now/2000)*.06).toFixed(4));face.setAttribute('x1',(.12+x*.13).toFixed(3));face.setAttribute('x2',(.89+x*.08).toFixed(3));emblem.dataset.lightX=x.toFixed(3);emblem.dataset.lightY=y.toFixed(3);cinema.dataset.phase=q.toFixed(4);if(!motionReduced()&&(q<.20||Math.abs(targetPhase-q)>.0015||Math.abs(tx-x)+Math.abs(ty-y)>.005))request();else last=0}
+const ease=1-Math.exp(-dt/110);x+=(tx-x)*ease;y+=(ty-y)*ease;const strength=enabled()?1-smooth((q-.02)/.12):1;const glint=Math.sin(now/2200)*.075*strength;prop(emblem,'--lion-x',(x*18*strength).toFixed(2)+'px');prop(emblem,'--lion-y',(y*11*strength).toFixed(2)+'px');prop(emblem,'--lion-rx',(-y*6*strength).toFixed(2)+'deg');prop(emblem,'--lion-ry',(x*8*strength).toFixed(2)+'deg');light.setAttribute('cx',(.46+x*.29+glint).toFixed(4));light.setAttribute('cy',(.34+y*.29+Math.cos(now/2600)*.04*strength).toFixed(4));face.setAttribute('x1',(.12+x*.13).toFixed(3));face.setAttribute('x2',(.89+x*.08).toFixed(3));emblem.dataset.lightX=x.toFixed(3);emblem.dataset.lightY=y.toFixed(3);cinema.dataset.phase=q.toFixed(4);if(!motionReduced()&&(q<.20||Math.abs(targetPhase-q)>.0015||Math.abs(tx-x)+Math.abs(ty-y)>.005))request();else last=0}
 function request(){if(!raf&&visible&&!document.hidden&&!playing&&!motionReduced())raf=requestAnimationFrame(draw)}
 function resetLion(){clearTimeout(touchTimer);tx=ty=x=y=0;for(const key of ['--lion-x','--lion-y','--lion-rx','--lion-ry'])emblem.style.removeProperty(key);light.setAttribute('cx','.46');light.setAttribute('cy','.34');emblem.dataset.lightX='0';emblem.dataset.lightY='0'}
 function setup(){lastRenderedPhase=NaN;const on=enabled();root.classList.toggle('cinema-active',on);nav.hidden=!on;active=-1;dirty=true;if(on){phase=targetPhase=progress();select(0);request()}else{phase=targetPhase=0;hero.inert=work.inert=false;stage.removeAttribute('style');ambientKey='';clearPieces();fragmentSvg.dataset.assembled='false';arts.forEach(a=>{a.inert=false;a.removeAttribute('style');a.removeAttribute('aria-hidden');delete a.dataset.active;delete a.dataset.visible});if(motionReduced()){cancelAnimationFrame(raf);raf=0;resetLion()}else request()}}
@@ -234,19 +239,26 @@ function play(){
  if(playing||motionReduced())return;cancelAnimationFrame(raf);raf=0;resetLion();clearPieces();
  if(emblem.getBoundingClientRect().width<10){request();return;}
  playing=true;prior=document.activeElement;if(prior!==document.body)prior.blur();root.classList.add('opening-active');outside.forEach(e=>e.inert=true);
- const rect=emblem.getBoundingClientRect(),duration=2250,w=Math.min(innerWidth*.62,innerHeight*.45,300),h=w*1000/890,fromX=(innerWidth-w)/2,fromY=(innerHeight-h)/2;
+ const rect=emblem.getBoundingClientRect(),duration=2450,w=Math.min(innerWidth*.62,innerHeight*.45,300),h=w*1000/890,fromX=(innerWidth-w)/2,fromY=(innerHeight-h)/2;
  function place(x,y,width,height){Object.assign(travel.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});}
- place(fromX,fromY,w,h);travel.style.visibility='visible';travel.style.opacity='1';veil.style.opacity='1';opening.hidden=false;if(keyboard)skip.focus({preventScroll:true});
+ place(fromX,fromY,w,h);travel.style.visibility='visible';travel.style.opacity='0';travel.style.setProperty('--intro-exposure','.22');veil.style.opacity='1';veil.style.setProperty('--intro-light','0');opening.hidden=false;if(keyboard)skip.focus({preventScroll:true});
  const token=++openingToken;
  function run(){
   if(!playing||token!==openingToken)return;
   const started=performance.now();
   function tick(now){
    if(!playing||token!==openingToken)return;
-   const p=clamp((now-started)/duration),q=smooth((p-.35)/.51);
+   const p=clamp((now-started)/duration),q=cue(p,.29,.79);
+   const reveal=cue(p,.02,.28),match=cue(p,.79,.94);
    place(mix(fromX,rect.left,q),mix(fromY,rect.top,q),mix(w,rect.width,q),mix(h,rect.height,q));
-   if(p>=.86){travel.style.visibility='hidden';root.classList.add('intro-arriving');}
-   veil.style.opacity=String(1-smooth((p-.86)/.14));
+   travel.style.setProperty('--intro-exposure',(.22+.78*reveal).toFixed(3));
+   veil.style.setProperty('--intro-light',(reveal*(1-match)).toFixed(3));
+   // Travel finishes at exactly the resting emblem's measured bounds. The veil
+   // and overlay dissolve together; the live SVG is already present underneath.
+   if(p>=.79)root.classList.add('intro-arriving');
+   travel.style.opacity=String(reveal*(1-match));
+   veil.style.opacity=String(1-match);
+   if(p>=.94)travel.style.visibility='hidden';
    if(p>=1){finish();return;}introRaf=requestAnimationFrame(tick);
   }
   introRaf=requestAnimationFrame(tick);

@@ -319,3 +319,23 @@ html.motion-reduced .company-heading::before{transform:scaleX(1)}
 @media(max-width:700px){footer{align-items:flex-start}footer nav{width:100%}}
 
 #motion-control:disabled{opacity:.8;cursor:default}
+
+/* B26.1/2 — opening light and continuous lion-to-exhibition choreography.
+   All artwork is the existing authentic Boomer vector; no new imagery.
+   The pinned scene retains its native-scroll and reduced-motion alternatives. */
+.opening-veil{
+ background:radial-gradient(ellipse at 50% 43%,rgb(70 57 37 / calc(.12 + var(--intro-light,0)*.67)),#080b0e 72%);
+}
+.opening-emblem{filter:brightness(var(--intro-exposure,1))}
+.hero .signature-emblem{filter:drop-shadow(0 8px 7px #0008) drop-shadow(0 28px 48px #0007)}
+.scene-light{background:radial-gradient(ellipse at 73% 25%,#423727 0%,#231f1a 22%,#111619 48%,#080b0e 79%)}
+.hero-subject::after{background:linear-gradient(90deg,#080b0ec2 0%,#080b0e75 30%,transparent 66%),linear-gradient(0deg,#080b0ef0,transparent 40%)}
+html.cinema-active .cinema{--intro-run:1.85}
+.services-intro>p:not(.chapter-kicker){max-width:620px;font-size:clamp(17px,2vw,24px);line-height:1.45;color:var(--connected-text);margin-top:25px}
+.services-intro>.company-link{margin-top:18px}
+@media(max-width:700px){
+ html.cinema-active .cinema{--intro-run:1.72}
+ .scene-light{background:radial-gradient(ellipse at 50% 25%,#393024 0%,#1e201d 27%,#101417 54%,#080b0e 83%)}
+ .hero-subject::after{background:linear-gradient(0deg,#080b0efc 0%,#080b0eb0 27%,transparent 64%)}
+}
+@media(prefers-reduced-motion:reduce){.opening-emblem{filter:none}}
