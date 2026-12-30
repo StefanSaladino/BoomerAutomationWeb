@@ -1,15 +1,31 @@
-# Boomer Automation — production canonical redirects
-# Netlify automatically serves flat HTML files at clean URLs:
-# /services -> /services.html, /about -> /about.html, and so on.
-# Only redirect explicit legacy .html URLs to their canonical clean URLs.
+# Boomer Automation: canonical addresses
+# Netlify serves flat HTML files at clean addresses on its own:
+# /services is services.html, /services/website-design is services/website-design.html, and so on.
+# These rules only send explicit .html addresses and retired addresses to the right page.
 
 /index.html / 301!
 /index / 301!
 /services.html /services 301!
-/systems.html /systems 301!
 /process.html /process 301!
 /portfolio.html /portfolio 301!
 /resources.html /resources 301!
 /about.html /about 301!
 /contact.html /contact 301!
 /privacy.html /privacy 301!
+/industry-benchmarks.html /industry-benchmarks 301!
+/services/website-design.html /services/website-design 301!
+/services/digital-advertising.html /services/digital-advertising 301!
+/services/search-optimization.html /services/search-optimization 301!
+/services/automation-systems.html /services/automation-systems 301!
+/resources/advertising-planner.html /resources/advertising-planner 301!
+/guides/website-strategy-pricing.html /guides/website-strategy-pricing 301!
+/guides/google-ads-strategy-pricing.html /guides/google-ads-strategy-pricing 301!
+/guides/social-media-advertising-pricing.html /guides/social-media-advertising-pricing 301!
+
+# Pages and guides from the site before the redesign
+/systems /services/automation-systems 301!
+/systems.html /services/automation-systems 301!
+/assets/docs/boomer-automation-website-strategy-pricing-guide.pdf /guides/website-strategy-pricing.pdf 301!
+/assets/docs/boomer-automation-website-strategy-pricing-guide-accessible.txt /guides/website-strategy-pricing.txt 301!
+/assets/docs/boomer-automation-paid-ads-strategy-comparison-guide.pdf /guides/social-media-advertising-pricing.pdf 301!
+/assets/docs/boomer-automation-paid-ads-strategy-comparison-guide-accessible.txt /guides/social-media-advertising-pricing.txt 301!

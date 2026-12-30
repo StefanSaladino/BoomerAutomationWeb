@@ -1,0 +1,101 @@
+/* B23b shared sticky site navigation. Load last; keep cinema geometry independent. */
+:root{--site-header-h:calc(72px + env(safe-area-inset-top,0px));--nav-gutter:clamp(18px,4.2vw,64px)}
+html{scroll-padding-top:var(--site-header-h)}
+.site-chrome{position:sticky;top:0;z-index:80;width:100%;max-width:none;height:var(--site-header-h);min-height:var(--site-header-h);margin:0;padding:env(safe-area-inset-top,0px) var(--nav-gutter) 0;display:flex;align-items:center;justify-content:space-between;gap:20px;border:0;border-bottom:1px solid transparent;background:transparent;color:#f4f1e9;isolation:isolate;box-sizing:border-box;transition:background .2s,border-color .2s}
+.site-chrome[data-scrolled]{background:rgba(8,11,14,.78);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border-bottom-color:#ad8d5545}
+.mast.site-chrome{position:fixed;inset:0 0 auto;z-index:80}
+.site-chrome .site-brand{display:inline-flex;align-items:center;gap:9px;flex:none;font-size:17px;font-weight:700;line-height:1.04;letter-spacing:-.045em;color:#f4f1e9;text-decoration:none}
+.site-chrome .site-brand img{width:44px;height:44px;object-fit:contain}
+.site-chrome .desktop-nav{display:flex;align-items:center;gap:clamp(12px,1.65vw,28px);font-size:14px;white-space:nowrap}
+.site-chrome .desktop-nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;color:#f4f1e9}
+.site-chrome .desktop-nav a:hover,.site-chrome .desktop-nav a[aria-current=page]{color:#ebcd91;text-decoration:underline;text-underline-offset:7px}
+.site-chrome .nav-contact{border:1px solid #cba568;padding:0 16px;color:#f4e1b9!important}
+.site-chrome .nav-contact:hover{background:#cba568;color:#101315!important;text-decoration:none}
+.site-chrome .mobile-nav{display:none;position:relative}
+.site-chrome :is(a,summary):focus-visible{outline:2px solid #e0c58e;outline-offset:4px;text-decoration:underline;text-underline-offset:5px}
+.site-chrome .mobile-nav summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;min-width:76px;min-height:48px;padding:7px 0 7px 10px;cursor:pointer;font:inherit;color:#f4f1e9}
+.site-chrome .mobile-nav summary::-webkit-details-marker{display:none}
+.site-chrome .menu-mark{width:23px;height:14px;border:0;position:relative;display:block;flex:none}
+.site-chrome .menu-mark:before,.site-chrome .menu-mark:after{content:"";position:absolute;left:0;right:0;height:1.5px;background:#e0c58e;transition:transform .2s,top .2s}
+.site-chrome .menu-mark:before{top:2px}.site-chrome .menu-mark:after{top:11px}
+.site-chrome .mobile-nav[open] .menu-mark:before{top:7px;transform:rotate(45deg)}
+.site-chrome .mobile-nav[open] .menu-mark:after{top:7px;transform:rotate(-45deg)}
+.site-chrome .mobile-nav nav{position:fixed;top:var(--site-header-h);left:0;right:0;bottom:auto;width:100%;max-height:calc(100dvh - var(--site-header-h));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:0;background:#0a0e11;border:0;border-bottom:1px solid #ad8d5580;padding:10px var(--nav-gutter) max(20px,env(safe-area-inset-bottom,0px));box-shadow:0 20px 40px #0008;font-size:17px}
+.site-chrome .mobile-nav:not([open]) nav{display:none}
+.site-chrome .mobile-nav nav a{display:flex;align-items:center;min-height:48px;flex:none;border-bottom:1px solid #ad8d5533;color:#f4f1e9;padding:8px 3px}
+.site-chrome .mobile-nav nav a[aria-current=page]{color:#ebcd91;text-decoration:underline;text-underline-offset:6px}
+.site-chrome .mobile-nav nav a:last-child{border:0;font-size:14px;color:#d0cdc5}
+.site-chrome:has(.mobile-nav[open]){background:#0a0e11;border-bottom:1px solid #ad8d5552;backdrop-filter:none;-webkit-backdrop-filter:none}
+.site-skip{z-index:200}
+@media(max-width:1000px){:root{--site-header-h:calc(64px + env(safe-area-inset-top,0px))}.site-chrome{gap:10px;padding-inline:var(--nav-gutter);background:rgba(8,11,14,.84);border-bottom-color:#ad8d5530}.site-chrome .desktop-nav{display:none}.site-chrome .mobile-nav{display:block}.site-chrome .site-brand{font-size:15px}.site-chrome .site-brand img{width:38px;height:38px}.site-chrome[data-scrolled]{background:rgba(8,11,14,.88)}}
+@media(max-width:360px){.site-chrome{padding-inline:12px}.site-chrome .mobile-nav nav{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.site-chrome,.site-chrome *{transition:none!important}}
+/* Page-level sticky components remain below the global chrome. */
+.hall-directory,.documentary-nav,.stage-navigation{top:var(--site-header-h)!important}
+html.gallery-motion .exhibit:not(.is-entered)>.exhibit-stage{top:calc(var(--site-header-h) + 55px);height:calc(var(--gallery-vh,100vh) - var(--site-header-h) - 55px)}
+html.documentary-motion .convergence-stage{top:calc(var(--site-header-h) + var(--doc-nav,60px));height:calc(var(--doc-vh,100vh) - var(--site-header-h) - var(--doc-nav,60px))}
+@media(min-width:851px){.policy-nav{top:calc(var(--site-header-h) + 16px);max-height:calc(100vh - var(--site-header-h) - 32px)}}
+html.documentary-motion .convergence-stage{padding-block:clamp(12px,2vw,25px)}
+@media(max-height:650px){html.documentary-motion .convergence-stage{padding-block:10px}}
+/* Prevent desktop header from obscuring static gallery titles on short displays. */
+html:not(.cinema-active) .work{scroll-margin-top:12px}
+footer .site-footer-links{display:flex;gap:5px 20px;flex-wrap:wrap}
+.support-footer{border-top:1px solid #ad8d5552;padding:22px var(--nav-gutter);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#d0cdc5}.support-footer a{min-height:44px;display:inline-flex;align-items:center}
+
+@media(min-width:1001px){.site-chrome:not([data-nav-enhanced]){background:rgba(8,11,14,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+
+
+/* B24: keyboard-visible skip links and direct email buttons */
+.site-skip{position:fixed;top:8px;left:12px;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;background:#f4f1e9;color:#080b0e;transform:translateY(-160%);z-index:300;text-decoration:underline;font-weight:600}.site-skip:focus,.site-skip:focus-visible{transform:translateY(0);outline:2px solid #cba568;outline-offset:3px}.contact-direct .email-link,.policy-contact .email-link{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:44px;border:1px solid #cba568;padding:10px 20px;color:#f4e1b9;text-decoration:none;font-weight:600}.contact-direct .email-link:hover,.policy-contact .email-link:hover{background:#cba568;color:#080b0e}.email-link:focus-visible{outline:2px solid #dfc495;outline-offset:4px}
+
+/* B24b desktop scale: retain editorial composition, adjust the oversized display type. */
+html[data-interior] main :is(h1,h2){letter-spacing:-.045em}
+html[data-interior] main :is(h1,h2) em{letter-spacing:-.035em}
+@media(min-width:901px){
+ html[data-interior] main h1{font-size:clamp(54px,6.7vw,92px);line-height:1.06;letter-spacing:-.045em}
+ html[data-interior] main :is(.section-lead,.scene-heading,.collection-passage,.software-intro,.electrical-copy,.enterprise-copy,.convergence-intro,.about-principles,.interior-closing) h2{font-size:clamp(37px,5.1vw,72px);line-height:1.06;letter-spacing:-.05em}
+ html[data-interior] main :is(.journey-title,.workshop-intro,.craft-detail,.conversation-intro) h2{line-height:1.08}
+}
+html.cinema-active .site-chrome[data-scrolled]{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,11,14,.91)}
+
+/* B24c — preserve the editorial display face, but provide actual breathing room
+   and avoid oversized short-display headings. Body copy remains fully readable. */
+html[data-interior] main :is(h1,h2){letter-spacing:-.038em;line-height:1.1}
+html[data-interior] main :is(h1,h2) em{letter-spacing:-.03em}
+html[data-interior] main :is(.section-lead,.scene-heading,.collection-passage,.software-intro,.electrical-copy,.enterprise-copy,.convergence-intro,.about-principles,.interior-closing) h2{line-height:1.1;letter-spacing:-.038em}
+html[data-interior] main h3{line-height:1.17}
+@media(min-width:901px){
+ html[data-interior] main h1{font-size:clamp(50px,min(6.5vw,12svh),88px)}
+ html[data-interior] main .process-hero h1{max-width:17ch}
+ html[data-interior] main .project-mast h3{line-height:1.12}
+}
+@media(min-width:701px) and (max-height:700px){
+ html[data-interior] main :is(.section-lead,.scene-heading,.collection-passage,.software-intro,.electrical-copy,.enterprise-copy,.convergence-intro,.about-principles,.interior-closing) h2{
+  font-size:clamp(35px,min(4.8vw,9svh),62px)
+ }
+ html[data-interior] main .interior-closing{padding-block:clamp(45px,8svh,78px)}
+ html[data-interior] main .process-hero h1{max-width:17ch}
+}
+
+/* B25: nested navigation. Native disclosures remain usable without JavaScript. */
+.site-chrome .desktop-nav{gap:clamp(10px,1.2vw,22px)}
+.site-chrome .nav-group{position:relative;min-width:0}
+.site-chrome .nav-group>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#f4f1e9;font:inherit}
+.site-chrome .nav-group>summary::-webkit-details-marker{display:none}
+.site-chrome .nav-group>summary.nav-current,.site-chrome .nav-group[open]>summary{color:#ebcd91}
+.site-chrome .nav-caret{width:7px;height:7px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.site-chrome .nav-group[open]>.nav-submenu{display:flex}
+.site-chrome .nav-group[open] .nav-caret{transform:translateY(2px) rotate(225deg)}
+.site-chrome .desktop-nav .nav-submenu{display:none;flex-direction:column;position:absolute;top:100%;left:0;min-width:260px;max-width:340px;padding:8px 14px;background:#0e1317;border:1px solid #b38c5266;box-shadow:0 12px 28px #0007;white-space:normal}
+.site-chrome .desktop-nav .nav-group:last-of-type .nav-submenu{left:auto;right:0}
+.site-chrome .nav-submenu a{min-height:44px;padding:7px 6px;line-height:1.35;white-space:normal;border-bottom:1px solid #ad8d552b}
+.site-chrome .nav-submenu a:last-child{border-bottom:0}
+.site-chrome .mobile-nav .nav-group>summary{justify-content:space-between;width:100%;padding:8px 3px;border-bottom:1px solid #ad8d5533;min-height:48px}
+.site-chrome .mobile-nav .nav-submenu{display:none;flex-direction:column;padding-left:16px;border-left:1px solid #ad8d5552}
+.site-chrome .mobile-nav .nav-group[open]>.nav-submenu{display:flex}
+.site-chrome .mobile-nav .nav-submenu a{font-size:15px}
+.site-chrome:has(.desktop-nav .nav-group[open]){background:#080b0ef5;border-bottom-color:#ad8d5552}
+@media(min-width:1001px) and (max-width:1180px){.site-chrome .desktop-nav{gap:10px;font-size:13px}.site-chrome .site-brand{font-size:15px;gap:4px}.site-chrome .site-brand img{width:36px;height:36px}.site-chrome .nav-contact{padding-inline:10px}.site-chrome{padding-inline:26px}}
+
+/* A scrolled sticky header must never expose moving body text behind its labels. */
+.site-chrome[data-scrolled]{background:#080b0e;backdrop-filter:none;-webkit-backdrop-filter:none}

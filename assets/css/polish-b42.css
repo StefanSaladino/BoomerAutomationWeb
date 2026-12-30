@@ -1,0 +1,85 @@
+/* B42: site-wide inspection fixes */
+
+/* Mobile menu: group headings read like the other links; last submenu link not shrunk */
+.site-chrome .mobile-nav .nav-group>summary{font-size:17px;letter-spacing:0;text-transform:none;color:#f4f1e9}
+.site-chrome .mobile-nav .nav-group[open]>summary{color:#ebcd91}
+.site-chrome .mobile-nav .nav-submenu a:last-child{font-size:15px;color:#f4f1e9;border-bottom:0}
+
+/* Home "What we do": open ruled grid instead of tinted boxes */
+.home-polish .offer-cards.offer-index{border-left:0;border-top:1px solid #ad8d5552}
+.home-polish .offer-cards .offer-row,.home-polish .offer-cards .offer-row:nth-child(n){background:none;border-right:0;border-bottom:1px solid #ad8d5540;padding-inline:0 clamp(18px,3vw,44px)}
+.home-polish .offer-cards .offer-row:nth-child(even){padding-inline:clamp(18px,3vw,44px) 0;border-left:1px solid #ad8d5540}
+.home-polish .offer-cards .offer-row:hover,.home-polish .offer-cards .offer-row:focus-within{background:linear-gradient(180deg,#d99a1d0d,transparent 70%)}
+@media (max-width:700px){.home-polish .offer-cards .offer-row,.home-polish .offer-cards .offer-row:nth-child(n){padding-inline:0;border-left:0}}
+
+/* Home "Why choose us": no decorative numbers */
+.home-polish .why-section .company-principles>div::before{content:none}
+.home-polish .why-section .company-principles>div{padding-left:0}
+
+/* About "What we bring together": no decorative numbers */
+.ab-panel li{grid-template-columns:1fr;gap:0}
+.ab-panel li>span:first-child{display:none}
+
+/* About closing: lion sits back behind the words */
+html[data-interior] .ab-close .ab-lion-close{opacity:.34}
+.ab-close>p{text-shadow:0 1px 14px #080b0e,0 0 2px #080b0e}
+
+/* Process: stage headings set tighter so short words don't sit alone */
+html[data-interior] main .chapter-title h3{line-height:1.02;text-wrap:balance}
+
+/* About founders at tablet width: one founder per row, photo beside the words (no orphaned third card) */
+@media (min-width:681px) and (max-width:1080px){
+.ab-team-grid,.ab-team-grid[data-active]{grid-template-columns:1fr;gap:clamp(36px,5vw,56px)}
+.ab-founder{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);column-gap:clamp(24px,4vw,44px);align-items:start}
+.ab-founder>.ab-photo{grid-column:1;grid-row:1}
+.ab-founder>.ab-founder-body{grid-column:2;grid-row:1;padding-top:0}
+}
+/* Process: stage numbers removed (B42c) */
+html[data-interior="process"] .stage-navigation a>span{font-size:14px;color:inherit}
+html[data-interior="process"] .stage-meta{gap:0}
+html[data-interior="process"] .stage-label{border-left:0;padding-left:0;font-size:15px;letter-spacing:0}
+@media (max-width:700px){html[data-interior="process"] .stage-navigation a>span{font-size:13px}html[data-interior="process"] .stage-navigation a{min-height:50px}}
+/* Small phones (B42c) */
+@media (max-width:400px){
+ .home-polish .project-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 14px;justify-content:flex-start}
+ .home-polish .project-nav::-webkit-scrollbar{display:none}
+ .home-polish .project-nav button{flex:none}
+}
+@media (max-width:374px){
+ html[data-interior] main .process-hero h1{font-size:33px}
+}
+@media (max-width:400px){
+ html[data-interior="portfolio"] .entry-works img{top:12%;filter:brightness(.4)}
+ html[data-interior="portfolio"] .entry-works img:first-child{left:-36%}
+ html[data-interior="portfolio"] .entry-works img:last-child{right:-36%}
+}
+/* Resources: guide links readable on the cream shelf */
+html[data-interior] main .publication-links a.interior-text-link{color:#65481e;border-bottom-color:#65481e70;text-decoration-color:#65481e70}
+html[data-interior] main .publication-links a.interior-text-link:hover{color:#2b2418}
+/* Contact: next steps without numerals, matching the service steps */
+html[data-interior] .conversation-next ol{list-style:none;padding:0;position:relative}
+html[data-interior] .conversation-next li{position:relative;padding:7px 0 12px 24px}
+html[data-interior] .conversation-next li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;background:#8b744c}
+html[data-interior] .conversation-next li:first-child::before{background:#d99a1d}
+html[data-interior] .optional-details summary span{float:none;margin-left:8px}
+/* Benchmarks: room above the download button */
+body main a.interior-cta[href$="benchmarks.csv"]{margin-top:18px}
+/* About: phones held sideways keep the lion beside the heading */
+@media (max-width:860px) and (min-width:561px) and (max-height:520px){
+ html[data-interior] .ab-hero-copy{padding-right:min(32vw,280px)}
+ html[data-interior] .ab-hero{padding-block:84px 56px}
+ html[data-interior] .ab-lion-hero{position:absolute;right:var(--pad);top:96px;width:min(24vw,190px);transform:none;margin:0}
+}
+/* B43: no arrows anywhere; links read as links by colour and underline */
+.offer-cards .offer-row .offer-link,html[data-interior="services"] .offer-cards .offer-link{text-decoration:underline;text-decoration-color:#d99a1d80;text-decoration-thickness:1px;text-underline-offset:6px}
+.offer-cards .offer-row:hover .offer-link,.offer-cards .offer-link:hover,.offer-cards .offer-link:focus-visible{text-decoration-color:currentColor}
+html[data-interior] .service-related .interior-text-link{color:#ebcd91;transition:color .2s ease,border-color .2s ease}
+html[data-interior] .service-related .interior-text-link:hover,html[data-interior] .service-related .interior-text-link:focus-visible{color:#f4f1e9;border-bottom-color:#d99a1d}
+.optional-details summary{list-style:none;cursor:pointer;text-decoration:underline;text-decoration-color:#e0c58e66;text-underline-offset:5px}
+.optional-details summary::-webkit-details-marker{display:none}
+.optional-details summary span{text-decoration:none;display:inline-block}
+.directory-projects summary{list-style:none;cursor:pointer}
+.directory-projects summary::-webkit-details-marker{display:none}
+.site-chrome .nav-group>summary{cursor:pointer}
+.site-chrome .nav-group>summary:focus-visible{outline:2px solid #d99a1d;outline-offset:4px}
+html[data-interior] .service-related div .interior-text-link{padding-right:clamp(12px,2vw,24px)}

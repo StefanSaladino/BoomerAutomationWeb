@@ -1,0 +1,28 @@
+/* B51 visual pass */
+/* Home: the moving title card already says "Built for your business", so the services heading under it stays for screen readers only */
+html.cinema-active .services-intro .chapter-kicker,html.cinema-active .services-intro h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Home on a phone held sideways: keep the line about what we do and the button on the first screen */
+@media(max-height:500px) and (min-width:560px){html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero{min-height:100svh;padding:calc(var(--site-header-h,64px) + 18px) var(--pad) 20px}html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero h1{font-size:clamp(30px,4.4vw,40px);line-height:1}html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero-offer{margin-top:10px;padding-top:12px}html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero-offer p{font-size:14px;line-height:1.45}html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero .scroll-note{display:none}}
+/* B52 Home headline: says what we sell; "Lead the pack" becomes the small line above it */
+html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero-kicker{margin:0 0 clamp(14px,2vh,22px);font-size:clamp(12px,1vw,14px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#dfc495}
+html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero-kicker span{color:var(--gold,#c9a45c)}
+html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero h1{font-size:clamp(46px,min(5.4vw,9.5svh),88px);line-height:1;letter-spacing:-.05em;max-width:12.5ch;text-wrap:balance}
+@media(max-width:700px){html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero h1{font-size:clamp(26px,7.6vw,36px);line-height:1.04;max-width:none}html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero-kicker{font-size:11px;margin-bottom:8px}}
+@media(max-height:500px) and (min-width:560px){html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero-kicker{margin-bottom:8px;font-size:11px}html:is(.cinema-active,:not(.cinema-active)) .home-polish .hero h1{font-size:clamp(30px,4.4vw,40px);line-height:1;max-width:16ch}}
+
+/* B52 starting prices on the service cards, taken from the price guides */
+.offer-row .offer-price{margin:12px 0 16px;font-size:15px;line-height:1.5;color:var(--muted,#c9c4b8);max-width:44ch}
+.offer-row .offer-price strong{display:block;font-size:clamp(19px,1.6vw,22px);letter-spacing:-.02em;color:#dfc495;font-variant-numeric:tabular-nums;margin-bottom:2px}
+/* B52 Affogato pour preview: silent clip over its still */
+.art-pour{position:relative}
+.art-pour .pour-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.art-pour .pour-film.is-playing{opacity:1}
+html.motion-reduced .art-pour .pour-film{display:none}
+@media(prefers-reduced-motion:reduce){.art-pour .pour-film{display:none}}
+/* six projects: keep each one's scroll length as it was with five */
+html.cinema-active .home-polish .cinema{--project-run:.725}
+@media(max-width:700px){html.cinema-active .home-polish .cinema{--project-run:.625}}
+html:not(.cinema-active) .home-polish .art-plane .pour-film{transition:opacity .7s ease,transform .55s var(--ease)}
+html:not(.cinema-active) .home-polish .art-plane a:hover .pour-film{transform:scale(1.012)}
+/* B53 sideways phones: the lion keeps the exact place it had before (13% of the old 540px hero) */
+@media(max-height:500px) and (min-width:560px){html:not(.cinema-active) .home-polish .hero .signature-emblem{top:calc(540px * .13)}}

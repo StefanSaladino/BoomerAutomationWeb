@@ -1,0 +1,14 @@
+# This branch is a preview of the redesign. It must not go live by accident.
+# See LAUNCH.md for the steps that turn it into the live site.
+[build]
+  command = "node scripts/build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # "preview" keeps every page out of search engines. "live" is set at launch only.
+  SITE_STAGE = "preview"
+
+# Production guard: any production build of this branch fails, so the current live site stays up.
+[context.production]
+  command = "node -e \"throw new Error('The redesign is not approved for production. See LAUNCH.md.')\""

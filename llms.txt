@@ -9,11 +9,14 @@
 ## Core pages
 
 - [Home](https://boomerautomation.com/): Company overview and connected-system approach.
-- [Services](https://boomerautomation.com/services): Website packages, SEO, Google Ads, lead capture, automation, tracking, add-ons, and platform guidance.
-- [Systems](https://boomerautomation.com/systems): Operating model connecting traffic, conversion, routing, follow-up, and measurement.
+- [Services](https://boomerautomation.com/services): Overview of the four services.
+- [Website Design & Development](https://boomerautomation.com/services/website-design): Custom websites, redesigns, and landing pages.
+- [Digital Advertising](https://boomerautomation.com/services/digital-advertising): Google Ads and social media advertising.
+- [Search & AI Optimization](https://boomerautomation.com/services/search-optimization): Google search, Google Maps, and AI answers.
+- [Automation Systems](https://boomerautomation.com/services/automation-systems): Data entry, lead capture, and business organization.
 - [Process](https://boomerautomation.com/process): Discovery, planning, design, build, launch, handoff, support, and improvement.
-- [Portfolio](https://boomerautomation.com/portfolio): Selected real client website projects.
-- [Resources](https://boomerautomation.com/resources): Website strategy/pricing and paid advertising guides.
+- [Portfolio](https://boomerautomation.com/portfolio): Client websites, plus original design concepts.
+- [Resources](https://boomerautomation.com/resources): Website, Google Ads, and paid social pricing guides, and an advertising planner.
 - [About](https://boomerautomation.com/about): Company philosophy and approach.
 - [Contact](https://boomerautomation.com/contact): Project inquiry form and verified contact information.
 - [Privacy](https://boomerautomation.com/privacy): Information collection, analytics, forms, retention, and privacy practices.
@@ -31,8 +34,10 @@
 
 ## Resources
 
-- [Website Strategy & Pricing Guide](https://boomerautomation.com/assets/docs/boomer-automation-website-strategy-pricing-guide.pdf)
-- [Paid Ads Strategy Comparison Guide](https://boomerautomation.com/assets/docs/boomer-automation-paid-ads-strategy-comparison-guide.pdf)
+- [Website Strategy & Pricing Guide](https://boomerautomation.com/guides/website-strategy-pricing)
+- [Google Ads Strategy & Pricing Guide](https://boomerautomation.com/guides/google-ads-strategy-pricing)
+- [Social Media Advertising & Pricing Guide](https://boomerautomation.com/guides/social-media-advertising-pricing)
+- [Advertising investment and ROI planner](https://boomerautomation.com/resources/advertising-planner)
 
 ## Selected projects
 
