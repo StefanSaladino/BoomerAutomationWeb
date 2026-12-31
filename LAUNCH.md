@@ -11,17 +11,26 @@ The design came from `StefanSaladino/website-templates`, `templates/_drafts/boom
 
 ## Before launch
 
-`SITE_STAGE=live node scripts/build.mjs` fails until the first two are done, and names what is left.
+`SITE_STAGE=live LAUNCH_DATE=2027-01-31 node scripts/build.mjs` (any date works for a test) fails until the portrait is in, and names what is left.
 
 1. **About:** add Stefan Saladino's portrait in place of "Portrait coming soon".
-2. **Privacy:** confirm the services named, how long information is kept and the effective date. Then remove "Draft for review" and the preview wording.
-3. **Forms:** send a real message from Contact and from Home on a Netlify deploy, and check that both arrive. Both use the form named `contact`, the same name as on the live site, so its Netlify notifications should apply. Each message says which page it came from.
+2. **Forms:** send a real message from Contact and from Home on a Netlify deploy, and check that both arrive. Both use the form named `contact`, the same name as on the live site, so its Netlify notifications should apply. Each message says which page it came from.
 
 ## The launch switch
 
-In `netlify.toml`, set `SITE_STAGE = "live"` and delete the `[context.production]` block. That is the only switch: the build then allows indexing on the main pages. The concepts and the Boomer OS pages stay unlisted.
+In `netlify.toml`, set `SITE_STAGE = "live"`, set `LAUNCH_DATE` to that day, and delete the `[context.production]` block. That is the whole switch: the build then allows indexing on the main pages and shows the launch day as the privacy policy's effective date. The concepts and the Boomer OS pages stay unlisted.
 
 Then merge into `main`, submit `sitemap.xml` in Search Console and check the live addresses.
+
+## Privacy policy
+
+Settled by Stefan on December 31, 2026:
+
+- **Services:** Google Analytics, Google Tag Manager, Google Ads and Meta stay named as services the site may use, because they will be set up soon.
+- **Keeping information:** the wording stays as it is, with no fixed period.
+- **Effective date:** launch day, from `LAUNCH_DATE`. Leave that date alone on later deploys. Change it only when the policy itself changes.
+
+None of those services runs on the site yet, and the page says so. When one is added, load it only after a visitor allows optional measurement, update "No analytics or advertising tags are in use on this site yet" in `privacy.html` and "No optional tags are in use yet" in `assets/js/privacy-policy.js`, and allow the service in `_headers`.
 
 ## Search details
 

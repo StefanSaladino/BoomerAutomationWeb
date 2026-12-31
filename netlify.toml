@@ -8,6 +8,8 @@
   NODE_VERSION = "22"
   # "preview" keeps every page out of search engines. "live" is set at launch only.
   SITE_STAGE = "preview"
+  # Launch day, shown on Privacy as its effective date. Set it together with "live".
+  # LAUNCH_DATE = "YYYY-MM-DD"
 
 # Production guard: any production build of this branch fails, so the current live site stays up.
 [context.production]

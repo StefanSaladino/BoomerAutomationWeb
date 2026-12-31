@@ -1,6 +1,7 @@
 // Copies the site into dist/, then checks it. No packages and no network needed.
 // SITE_STAGE=preview (default) keeps everything out of search engines.
 // SITE_STAGE=live allows indexing, and fails while any preview-only content remains.
+// LAUNCH_DATE=YYYY-MM-DD goes with live: the day the site launched, shown on Privacy as its effective date.
 import {cp, mkdir, readFile, readdir, rm, stat, writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
@@ -9,6 +10,12 @@ const root = process.cwd(), out = path.join(root, 'dist');
 const stage = process.env.SITE_STAGE || 'preview';
 if (!['preview', 'live'].includes(stage)) throw Error('SITE_STAGE must be preview or live.');
 if (stage !== 'live' && process.env.CONTEXT === 'production') throw Error('Not approved for production. See LAUNCH.md.');
+
+const launchDate = process.env.LAUNCH_DATE || '';
+const launchDay = new Date(launchDate + 'T00:00:00Z');
+if (stage === 'live' && (!/^\d{4}-\d{2}-\d{2}$/.test(launchDate) || isNaN(launchDay) || launchDay.toISOString().slice(0, 10) !== launchDate))
+  throw Error('Set LAUNCH_DATE to the launch day, as YYYY-MM-DD. See LAUNCH.md.');
+const previewVersion = '<p class="policy-version">Preview of the new site · Takes effect the day it goes live</p>';
 
 const publish = ['index.html', 'about.html', 'services.html', 'services', 'portfolio.html', 'process.html', 'resources.html',
   'resources', 'guides', 'industry-benchmarks.html', 'contact.html', 'privacy.html', '404.html', 'assets', 'concepts', 'boomer-os',
@@ -51,7 +58,12 @@ for (const file of files.filter(f => f.endsWith('.html'))) {
   if (stage === 'live' && !unlisted(file)) {
     html = html.replace(/<meta name="robots" content="noindex,nofollow">/, '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">');
     if (/name=["']robots["'][^>]*noindex/i.test(html)) errors.push(`${name}: still noindex`);
-    for (const left of ['Working preview', 'working preview', 'Draft preview', 'Draft for review', 'Not yet effective', 'Portrait coming soon', 'This is a preview', 'This preview', 'this preview', 'data-preview="true"'])
+    if (name === 'privacy.html') {
+      if (!html.includes(previewVersion)) errors.push('privacy.html: the line for the effective date is missing');
+      const day = launchDay.toLocaleDateString('en-CA', {dateStyle: 'long', timeZone: 'UTC'});
+      html = html.replace(previewVersion, `<p class="policy-version">Effective <time datetime="${launchDate}">${day}</time></p>`);
+    }
+    for (const left of ['Preview of the new site', 'on the live site', 'Working preview', 'working preview', 'Draft preview', 'Draft for review', 'Not yet effective', 'Portrait coming soon', 'This is a preview', 'This preview', 'this preview', 'data-preview="true"'])
       if (html.includes(left)) errors.push(`${name}: preview-only content remains: ${left}`);
     await writeFile(file, html);
   }
