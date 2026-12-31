@@ -11,15 +11,14 @@ const scenes=[...document.querySelectorAll('[data-review-scene]')].map(el=>{
     text.split(/(\s+)/).forEach(t=>{if(/^\s*$/.test(t)){p.append(t);return}
       const w=document.createElement('span');w.className='rv-w';w.textContent=t;words.push(w);p.append(w)});
   });
-  return{el,kind:el.dataset.reviewScene,words,glasses:[...el.querySelectorAll('.rv-glass')],on:false};
+  return{el,kind:el.dataset.reviewScene,words,lamps:[...el.querySelectorAll('.rv-barrels picture')].slice(1),on:false};
 });
 if(!scenes.length)return;
-/* the word that fills each glass: Mon to Fri run through "every day of the week", the pairs through "twice on weekends!" */
-const pourAt=[6,7,8,9,9,12,13,14,14];
 const show=(s,p)=>{
   const lit=Math.round(p*s.words.length);
   s.words.forEach((w,i)=>w.classList.toggle('on',i<lit));
-  s.glasses.forEach((g,i)=>g.classList.toggle('is-full',lit>=pourAt[i]));
+  /* the cellar lamps come on from the nearest to the farthest */
+  s.lamps.forEach((l,i)=>l.classList.toggle('is-lit',p>=.16+i*.24));
   s.el.style.setProperty('--told',p.toFixed(4));
 };
 /* Portfolio: the picture comes into focus on its own way up, before the words light */
@@ -27,7 +26,7 @@ const focus=(s,vh)=>{const f=s.el.querySelector('.pf-scene');if(!f)return;
   const r=f.getBoundingClientRect(),p=vh===0?1:clamp((vh*.98-r.top)/(vh*.55));f.style.setProperty('--clear',p.toFixed(3))};
 const progress=(s,vh)=>{
   const at=(q)=>s.el.querySelector(q).getBoundingClientRect();
-  if(s.kind==='week'){const r=at('.rv-glasses');return clamp((vh*.96-r.top)/(Math.min(r.height,vh*.6)*.72+Math.min(vh*.16,r.height*.4)))}
+  if(s.kind==='cellar'){const r=at('.rv-barrels');return clamp((vh-r.top-r.height*.42)/(r.height*.5))}
   if(s.kind==='street'){const r=at('.rv-houses');return clamp((vh-r.top-r.height*.5)/(r.height*.46))}
   if(s.kind==='room'){const r=at('.pf-told');return clamp((vh*.97-r.top)/(r.height*.92))}
   const r=s.el.getBoundingClientRect();return clamp((vh*.95-r.top)/(vh*.4));
