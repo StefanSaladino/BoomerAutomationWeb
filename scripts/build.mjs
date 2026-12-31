@@ -71,6 +71,7 @@ for (const file of files.filter(f => f.endsWith('.html'))) {
   if (name !== 'contact.html' && /data-netlify=|<form[^>]*\bnetlify\b/i.test(html)) errors.push(`${name}: only Contact registers a form`);
   if (name === 'index.html' && !/name="form-name" type="hidden" value="contact"/.test(html)) errors.push('index.html: the form is not connected');
   if (name === 'contact.html' && !/<form name="contact"[^>]*data-netlify="true"/.test(html)) errors.push('contact.html: the form is not connected');
+  if (!unlisted(file) && /boomerautomationinc(@|&#64;)gmail/.test(html)) errors.push(`${name}: the address is admin@boomerautomation.com`);
   if (/stefansaladino\.github\.io|images\.pexels\.com/.test(html)) errors.push(`${name}: depends on another site`);
   if (!unlisted(file)) {
     if (!/<meta name="description" content="[^"]{50,170}"/.test(html)) errors.push(`${name}: needs a description of 50 to 170 characters`);

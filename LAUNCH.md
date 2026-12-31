@@ -14,7 +14,7 @@ The design came from `StefanSaladino/website-templates`, `templates/_drafts/boom
 `SITE_STAGE=live LAUNCH_DATE=2027-01-31 node scripts/build.mjs` (any date works for a test) fails until the portrait is in, and names what is left.
 
 1. **About:** add Stefan Saladino's portrait in place of "Portrait coming soon".
-2. **Forms:** send a real message from Contact and from Home on a Netlify deploy, and check that both arrive. Both use the form named `contact`, the same name as on the live site, so its Netlify notifications should apply. Each message says which page it came from.
+2. **Forms:** send a real message from Contact and from Home on a Netlify deploy, and check that both arrive. Both use the form named `contact`, the same name as on the live site, so its Netlify notifications should apply. Who gets those notifications is set in Netlify, not in this code: the site now shows admin@boomerautomation.com, so add that address there if inquiries should arrive in it too. Each message says which page it came from.
 
 ## The launch switch
 
