@@ -27,10 +27,9 @@
 .home-form-grid .consent input{width:18px;height:18px;min-width:18px;accent-color:#e0c58e;margin:0}
 .home-form-grid .consent a{text-decoration:underline}
 .home-inquiry-form .cta{margin-top:20px}
-.home-review-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.home-review-actions .company-link{border:0;background:transparent;cursor:pointer}
-#home-inquiry-review h3{font-size:24px;margin:0 0 10px}
-#home-inquiry-review textarea{margin-top:14px}
+#home-inquiry-sent h3{font-size:24px;margin:0 0 10px}
+#home-form-status{margin-top:12px}
+#home-form-status:empty{display:none}
 .home-inquiry-form [hidden]{display:none!important}
 .service-overview,.service-lead,.planner-page-lead{padding-block:clamp(42px,6vw,85px)}
 .service-overview h1,.planner-page-lead h1{margin:14px 0 20px;max-width:15ch}

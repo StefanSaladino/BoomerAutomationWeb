@@ -53,10 +53,12 @@ for (const file of files.filter(f => f.endsWith('.html'))) {
     if (/name=["']robots["'][^>]*noindex/i.test(html)) errors.push(`${name}: still noindex`);
     for (const left of ['Working preview', 'working preview', 'Draft preview', 'Draft for review', 'Not yet effective', 'Portrait coming soon', 'This is a preview', 'This preview', 'this preview', 'data-preview="true"'])
       if (html.includes(left)) errors.push(`${name}: preview-only content remains: ${left}`);
-    if (name === 'contact.html' && !/<form[^>]*data-netlify="true"/.test(html)) errors.push('contact.html: the form is not connected yet');
     await writeFile(file, html);
   }
-  if (stage === 'preview' && /data-netlify=|<form[^>]*\bnetlify\b/i.test(html)) errors.push(`${name}: a form would collect real submissions`);
+  // One Netlify form, on Contact. Home posts to it too, so every message lands in the same inbox.
+  if (name !== 'contact.html' && /data-netlify=|<form[^>]*\bnetlify\b/i.test(html)) errors.push(`${name}: only Contact registers a form`);
+  if (name === 'index.html' && !/name="form-name" type="hidden" value="contact"/.test(html)) errors.push('index.html: the form is not connected');
+  if (name === 'contact.html' && !/<form name="contact"[^>]*data-netlify="true"/.test(html)) errors.push('contact.html: the form is not connected');
   if (/stefansaladino\.github\.io|images\.pexels\.com/.test(html)) errors.push(`${name}: depends on another site`);
   const refs = [], markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, '$1');
   for (const m of markup.matchAll(/(?<![\w-])(?:href|src|poster|data-pour)=["']([^"']+)["']/g)) refs.push(m[1]);
