@@ -60,6 +60,14 @@ for (const file of files.filter(f => f.endsWith('.html'))) {
   if (name === 'index.html' && !/name="form-name" type="hidden" value="contact"/.test(html)) errors.push('index.html: the form is not connected');
   if (name === 'contact.html' && !/<form name="contact"[^>]*data-netlify="true"/.test(html)) errors.push('contact.html: the form is not connected');
   if (/stefansaladino\.github\.io|images\.pexels\.com/.test(html)) errors.push(`${name}: depends on another site`);
+  if (!unlisted(file)) {
+    if (!/<meta name="description" content="[^"]{50,170}"/.test(html)) errors.push(`${name}: needs a description of 50 to 170 characters`);
+    const data = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    try {
+      if (/"(aggregateRating|review)"/.test(data[1])) errors.push(`${name}: keep reviews out of the structured data (Google does not allow a business's own)`);
+      JSON.parse(data[1]);
+    } catch { errors.push(`${name}: structured data is missing or not valid`); }
+  }
   const refs = [], markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, '$1');
   for (const m of markup.matchAll(/(?<![\w-])(?:href|src|poster|data-pour)=["']([^"']+)["']/g)) refs.push(m[1]);
   for (const m of markup.matchAll(/(?:srcset|imagesrcset)=["']([^"']+)["']/g)) refs.push(...m[1].split(',').map(s => s.trim().split(/\s+/)[0]));
